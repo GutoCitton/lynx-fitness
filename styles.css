@@ -176,6 +176,7 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 32px;
   height: var(--header-h);
 }
 
@@ -184,6 +185,7 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand-icon {
@@ -199,18 +201,22 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
 
 .nav {
   display: flex;
-  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: clamp(18px, 2.2vw, 32px);
 }
 
 .nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   padding: 6px 0;
   position: relative;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -232,7 +238,8 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .theme-switcher {
@@ -241,6 +248,7 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   border: 1px solid var(--line);
   background: var(--surface);
   padding: 2px;
+  height: 34px;
 }
 
 .theme-btn {
@@ -249,10 +257,12 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   color: var(--muted);
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 5px 9px;
+  height: 28px;
+  padding: 0 9px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -274,14 +284,16 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   background: transparent;
   border: 1px solid var(--line);
   color: var(--text);
-  padding: 7px 14px;
+  height: 34px;
+  padding: 0 13px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   cursor: pointer;
   flex-shrink: 0;
@@ -2388,20 +2400,26 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
    Responsive Design System (Desktop, Laptop, Tablet & Mobile)
    ========================================================================== */
 
-/* Laptop & Large Tablet (<= 1120px) */
-@media (max-width: 1120px) {
-  .product-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+/* Laptop & Large Tablet (<= 1240px) */
+@media (max-width: 1240px) {
+  .nav-container {
+    gap: 20px;
   }
   .nav {
-    gap: 24px;
+    gap: 18px;
   }
   .theme-btn span {
     display: none;
   }
   .theme-btn {
-    padding: 6px 8px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .product-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 }
 
@@ -2478,20 +2496,26 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
     height: 10px;
   }
   .header-actions {
-    gap: 8px;
+    gap: 6px;
+  }
+  .theme-switcher {
+    height: 30px;
   }
   .theme-btn {
-    padding: 5px 6px;
+    height: 24px;
+    padding: 0 6px;
   }
   .account-trigger,
   .bag-trigger {
-    padding: 6px 9px;
+    height: 30px;
+    padding: 0 9px;
     gap: 6px;
     font-size: 0.6rem;
     letter-spacing: 0.12em;
   }
   .nav {
     order: 3;
+    flex: 0 0 100%;
     width: 100%;
     justify-content: space-between;
     gap: 12px;
