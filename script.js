@@ -1541,6 +1541,26 @@ bindCepAutoFill(profCepEl, {
   city: profCityEl
 });
 
+// Animação de Transição da Logo LYNX -> Lince Animado ao clicar (1.85s)
+const brandLogoLink = document.getElementById("brand-logo-link");
+let brandAnimTimeout = null;
+
+if (brandLogoLink) {
+  brandLogoLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    brandLogoLink.classList.remove("is-animating");
+    void brandLogoLink.offsetWidth;
+    brandLogoLink.classList.add("is-animating");
+
+    clearTimeout(brandAnimTimeout);
+    brandAnimTimeout = setTimeout(() => {
+      brandLogoLink.classList.remove("is-animating");
+    }, 1850);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 applyThemeMode(currentThemeMode);
 currentMember = loadActiveMemberSession();
 renderProducts();

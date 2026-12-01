@@ -23,7 +23,6 @@
   --accent: #0a0b0e;
 }
 
-[data-theme="light"] .brand-icon,
 [data-theme="light"] .brand-wordmark,
 [data-theme="light"] .footer-icon {
   filter: invert(1);
@@ -185,18 +184,206 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  color: var(--text);
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .brand-icon {
-  height: 22px;
-  width: auto;
+  height: 23px;
+  width: 24px;
+  display: block;
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 .brand-wordmark {
   height: 12px;
   width: auto;
   opacity: 0.92;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+/* Animação de Transição da Logo LYNX -> Lince Animado (1.85s) */
+.brand-icon-svg .base-ear-l,
+.brand-icon-svg .base-ear-r,
+.brand-icon-svg .base-jaw-l,
+.brand-icon-svg .base-jaw-r {
+  transform-box: fill-box;
+  transition: opacity 0.22s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brand-icon-svg .base-ear-l { transform-origin: 80% 80%; }
+.brand-icon-svg .base-ear-r { transform-origin: 20% 80%; }
+.brand-icon-svg .base-jaw-l { transform-origin: 85% 15%; }
+.brand-icon-svg .base-jaw-r { transform-origin: 15% 15%; }
+
+.brand-icon-svg .lynx-face-group {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0.86);
+}
+
+.brand-icon-svg .lynx-facet {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  opacity: 0;
+}
+
+.brand-icon-svg .lynx-ear-tuft-l,
+.brand-icon-svg .lynx-ear-tuft-r {
+  transform-box: fill-box;
+  opacity: 0;
+}
+.brand-icon-svg .lynx-ear-tuft-l { transform-origin: 85% 95%; }
+.brand-icon-svg .lynx-ear-tuft-r { transform-origin: 15% 95%; }
+
+.brand-icon-svg .lynx-eye-l,
+.brand-icon-svg .lynx-eye-r {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transform: scaleY(0.05);
+}
+
+.brand-icon-svg .lynx-nose-muzzle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 35%;
+  transform: translateY(3px) scale(0.85);
+}
+
+.brand-icon-svg .lynx-ring-pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0.65);
+}
+
+.brand-logo.is-animating .base-ear-l {
+  animation: lynxBaseEarL 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .base-ear-r {
+  animation: lynxBaseEarR 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .base-jaw-l {
+  animation: lynxBaseJawL 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .base-jaw-r {
+  animation: lynxBaseJawR 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .lynx-face-group {
+  animation: lynxMorphFace 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.brand-logo.is-animating .lynx-facet {
+  animation: lynxFacetDraw 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .lynx-ear-tuft-l {
+  animation: lynxEarFlickL 1.85s ease-in-out forwards;
+}
+.brand-logo.is-animating .lynx-ear-tuft-r {
+  animation: lynxEarFlickR 1.85s ease-in-out forwards;
+}
+.brand-logo.is-animating .lynx-eye-l,
+.brand-logo.is-animating .lynx-eye-r {
+  animation: lynxFelineEyes 1.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.brand-logo.is-animating .lynx-nose-muzzle {
+  animation: lynxMuzzleReveal 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.brand-logo.is-animating .lynx-ring-pulse {
+  animation: lynxRingBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.brand-logo.is-animating .brand-wordmark {
+  animation: lynxWordmarkGlow 1.85s ease forwards;
+}
+
+@keyframes lynxBaseEarL {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  14%  { opacity: 0.9; transform: translate(-4px, -3px) rotate(-8deg); }
+  26%  { opacity: 0; transform: translate(-2px, -2px) rotate(-4deg) scale(1.06); }
+  80%  { opacity: 0; transform: translate(-2px, -2px) rotate(-4deg); }
+  92%  { opacity: 1; transform: translate(1px, 0) rotate(2deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes lynxBaseEarR {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  14%  { opacity: 0.9; transform: translate(4px, -3px) rotate(8deg); }
+  26%  { opacity: 0; transform: translate(2px, -2px) rotate(4deg) scale(1.06); }
+  80%  { opacity: 0; transform: translate(2px, -2px) rotate(4deg); }
+  92%  { opacity: 1; transform: translate(-1px, 0) rotate(-2deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes lynxBaseJawL {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  14%  { opacity: 0.85; transform: translate(-3px, 3px); }
+  26%  { opacity: 0; transform: translate(-1px, 2px); }
+  80%  { opacity: 0; transform: translate(-1px, 2px); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes lynxBaseJawR {
+  0%   { opacity: 1; transform: translate(0, 0); }
+  14%  { opacity: 0.85; transform: translate(3px, 3px); }
+  26%  { opacity: 0; transform: translate(1px, 2px); }
+  80%  { opacity: 0; transform: translate(1px, 2px); }
+  100% { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes lynxMorphFace {
+  0%, 12% { opacity: 0; transform: scale(0.86); }
+  26%     { opacity: 1; transform: scale(1.04); }
+  38%     { opacity: 1; transform: scale(1.0); }
+  62%     { opacity: 1; transform: scale(1.02) translateY(-1px); }
+  78%     { opacity: 1; transform: scale(1.0); }
+  92%, 100% { opacity: 0; transform: scale(0.9); }
+}
+@keyframes lynxFacetDraw {
+  0%, 12% { stroke-dashoffset: 180; opacity: 0; }
+  32%     { stroke-dashoffset: 0; opacity: 1; }
+  78%     { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 180; opacity: 0; }
+}
+@keyframes lynxEarFlickL {
+  0%, 16% { opacity: 0; transform: rotate(8deg); }
+  28%     { opacity: 1; transform: rotate(0deg); }
+  46%     { opacity: 1; transform: rotate(-10deg) translateY(-1px); }
+  56%     { opacity: 1; transform: rotate(2deg); }
+  66%     { opacity: 1; transform: rotate(0deg); }
+  80%     { opacity: 1; transform: rotate(0deg); }
+  92%, 100% { opacity: 0; transform: rotate(5deg); }
+}
+@keyframes lynxEarFlickR {
+  0%, 16% { opacity: 0; transform: rotate(-8deg); }
+  28%     { opacity: 1; transform: rotate(0deg); }
+  46%     { opacity: 1; transform: rotate(10deg) translateY(-1px); }
+  56%     { opacity: 1; transform: rotate(-2deg); }
+  66%     { opacity: 1; transform: rotate(0deg); }
+  80%     { opacity: 1; transform: rotate(0deg); }
+  92%, 100% { opacity: 0; transform: rotate(-5deg); }
+}
+@keyframes lynxFelineEyes {
+  0%, 24% { opacity: 0; transform: scaleY(0.05) scaleX(0.7); }
+  36%     { opacity: 1; transform: scaleY(1.15) scaleX(1.05); filter: drop-shadow(0 0 6px currentColor); }
+  46%     { opacity: 1; transform: scaleY(1) scaleX(1); filter: drop-shadow(0 0 4px currentColor); }
+  56%     { opacity: 1; transform: scaleY(0.08) scaleX(1.05); }
+  63%     { opacity: 1; transform: scaleY(1.1) scaleX(1.05); filter: drop-shadow(0 0 7px currentColor); }
+  78%     { opacity: 1; transform: scaleY(1) scaleX(1); }
+  90%, 100% { opacity: 0; transform: scaleY(0.05); }
+}
+@keyframes lynxMuzzleReveal {
+  0%, 22% { opacity: 0; transform: translateY(3px) scale(0.85); }
+  36%     { opacity: 1; transform: translateY(0) scale(1); }
+  78%     { opacity: 1; transform: translateY(0) scale(1); }
+  90%, 100% { opacity: 0; transform: translateY(2px) scale(0.9); }
+}
+@keyframes lynxRingBurst {
+  0%   { opacity: 0.65; transform: scale(0.65); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+@keyframes lynxWordmarkGlow {
+  0%   { opacity: 0.92; transform: translateX(0); }
+  35%  { opacity: 1; transform: translateX(2px); }
+  75%  { opacity: 1; transform: translateX(1px); }
+  100% { opacity: 0.92; transform: translateX(0); }
 }
 
 .nav {
@@ -2490,7 +2677,8 @@ h1, h2, h3, .kicker, .nav a, .bag-trigger, .btn-solid, .btn-link, .filter-tab {
     gap: 8px;
   }
   .brand-icon {
-    height: 18px;
+    height: 19px;
+    width: 20px;
   }
   .brand-wordmark {
     height: 10px;
