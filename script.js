@@ -846,24 +846,34 @@ document.getElementById("newsletter-form").addEventListener("submit", (e) => {
 });
 
 // Destacar link ativo no menu ao rolar entre Coleção, Conceito, Engenharia, Feedbacks e FAQ
+// Na Home (Hero), nenhum item de seção fica marcado como ativo.
 const navLinks = document.querySelectorAll(".nav a");
-const trackedSections = document.querySelectorAll("#colecao, #conceito, #engenharia, #feedbacks, #faq");
+const trackedSections = Array.from(document.querySelectorAll("#colecao, #conceito, #engenharia, #feedbacks, #faq"));
 
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-        });
-      }
-    });
-  },
-  { rootMargin: "-35% 0px -50% 0px" }
-);
+function updateActiveNavLink() {
+  const headerEl = document.querySelector(".header");
+  const headerHeight = headerEl ? headerEl.offsetHeight : 66;
+  const triggerLine = window.scrollY + headerHeight + Math.min(window.innerHeight * 0.28, 220);
 
-trackedSections.forEach((sec) => sectionObserver.observe(sec));
+  let activeId = "";
+  for (const sec of trackedSections) {
+    if (triggerLine >= sec.offsetTop) {
+      activeId = sec.getAttribute("id");
+    }
+  }
+
+  if (trackedSections.length > 0 && triggerLine < trackedSections[0].offsetTop) {
+    activeId = "";
+  }
+
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", Boolean(activeId) && link.getAttribute("href") === `#${activeId}`);
+  });
+}
+
+window.addEventListener("scroll", updateActiveNavLink, { passive: true });
+window.addEventListener("resize", updateActiveNavLink, { passive: true });
+updateActiveNavLink();
 
 // Scroll Reveal Micro-Animations
 const revealTargets = document.querySelectorAll(".section-head, .concept-header, .pillar-card, .concept-feature-media, .engineering-visual, .engineering-content");
